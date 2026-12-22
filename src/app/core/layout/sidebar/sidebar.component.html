@@ -1,0 +1,55 @@
+<aside class="sidebar" [class.sidebar-open]="isOpen">
+
+	<!-- Branding -->
+	<div class="brand">
+		<div class="brand-logo">W</div>
+
+		<div class="brand-info">
+			<h2>WorkSphere</h2>
+			<span>Workspace</span>
+		</div>
+	</div>
+
+	<!-- Navigation -->
+	<div class="navigation-section">
+
+		<p class="navigation-label">WORKSPACE</p>
+
+		<nav class="navigation">
+
+			@for (item of navigationItems; track item.route) {
+			<a class="navigation-item" [routerLink]="item.route" routerLinkActive="active"
+				[routerLinkActiveOptions]="{ exact: true }" (click)="onNavigationClick()">
+
+				<span class="nav-icon">
+					@switch (item.icon) {
+					@case ('dashboard') { ◫ }
+					@case ('projects') { ▣ }
+					@case ('tasks') { ☑ }
+					@case ('kanban') { ▤ }
+					@case ('team') { ♙ }
+					@case ('calendar') { ▦ }
+					@case ('reports') { ▥ }
+					}
+				</span>
+
+				<span>{{ item.label }}</span>
+
+			</a>
+			}
+
+		</nav>
+
+	</div>
+
+	<!-- Sidebar Footer -->
+	<div class="sidebar-footer">
+		<div class="help-icon">?</div>
+
+		<div>
+			<p>Need help?</p>
+			<span>Visit our support center</span>
+		</div>
+	</div>
+
+</aside>

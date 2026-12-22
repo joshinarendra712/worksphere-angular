@@ -1,0 +1,26 @@
+<div class="app-shell">
+
+	<!-- Sidebar -->
+	<div class="sidebar-container" [class.sidebar-open]="isSidebarOpen">
+		<app-sidebar [isOpen]="isSidebarOpen" (closeSidebar)="closeSidebar()" />
+	</div>
+
+	<!-- Mobile Overlay -->
+	@if (isSidebarOpen) {
+	<button class="sidebar-overlay" aria-label="Close navigation menu" (click)="closeSidebar()"></button>
+	}
+
+	<!-- Main Workspace -->
+	<div class="main-workspace">
+
+		<!-- Header -->
+		<app-header (menuToggle)="toggleSidebar()" />
+
+		<!-- Page Content -->
+		<main class="page-content">
+			<router-outlet />
+		</main>
+
+	</div>
+
+</div>
